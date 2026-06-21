@@ -1,43 +1,62 @@
 /** @format */
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Header from "./components/Header";
+import Layout from "./components/Layout";
 import VacanciesPage from "./pages/VacanciesPage";
 import VacancyPage from "./pages/VacancyPage";
+import AboutPage from "./pages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
-  const basename = import.meta.env.PROD ? "/headhunter2" : "/";
+  const basename = import.meta.env.PROD ? "/headhanter3" : "/";
 
   return (
     <BrowserRouter basename={basename}>
-      <Header />
       <Routes>
         <Route
           path='/'
-          element={
-            <Navigate
-              to='/vacancies/moscow'
-              replace
+          element={<Layout />}>
+          <Route
+            index
+            element={
+              <Navigate
+                to='/vacancies/moscow'
+                replace
+              />
+            }
+          />
+          <Route path='vacancies'>
+            <Route
+              index
+              element={
+                <Navigate
+                  to='/vacancies/moscow'
+                  replace
+                />
+              }
             />
-          }
-        />
-        <Route
-          path='/vacancies/moscow'
-          element={<VacanciesPage />}
-        />
-        <Route
-          path='/vacancies/petersburg'
-          element={<VacanciesPage />}
-        />
-        <Route
-          path='/vacancies/:id'
-          element={<VacancyPage />}
-        />
-        <Route
-          path='*'
-          element={<NotFoundPage />}
-        />
+            <Route
+              path='moscow'
+              element={<VacanciesPage />}
+            />
+            <Route
+              path='petersburg'
+              element={<VacanciesPage />}
+            />
+            <Route
+              path=':id'
+              element={<VacancyPage />}
+            />
+          </Route>
+          <Route
+            path='about'
+            element={<AboutPage />}
+          />
+          <Route
+            path='*'
+            element={<NotFoundPage />}
+          />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

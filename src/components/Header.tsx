@@ -1,11 +1,28 @@
 /** @format */
 
-import { Group, Title, Anchor, Box } from "@mantine/core";
+import { Group, Title, Box, ThemeIcon } from "@mantine/core";
+import { NavLink } from "react-router-dom";
 import { IconUserCircle } from "@tabler/icons-react";
 import { useMantineTheme } from "@mantine/core";
 
 export default function Header() {
   const theme = useMantineTheme();
+
+  const linkStyles = ({ isActive }: { isActive: boolean }) => ({
+    color:
+      isActive ?
+        theme.other?.primary || "#364FC7"
+      : theme.other?.black1 || "#0F0F10",
+    fontWeight: isActive ? 700 : 500,
+    fontSize: "16px",
+    textDecoration: "none",
+    padding: "8px 12px",
+    borderRadius: "8px",
+    transition: "background-color 0.2s, color 0.2s",
+    backgroundColor:
+      isActive ? theme.other?.ultraLight || "#f1f3f5" : "transparent",
+  });
+
   return (
     <Box
       style={{
@@ -44,7 +61,7 @@ export default function Header() {
             style={{
               color: theme.other?.black1 || "#0F0F10",
               fontWeight: 700,
-              fontSize: "16px",
+              fontSize: "22px",
               margin: 0,
             }}>
             .FrontEnd
@@ -53,26 +70,11 @@ export default function Header() {
 
         {/* Меню по центру */}
         <Group gap='xl'>
-          <Anchor
-            href='#'
-            style={{
-              color: theme.other?.black1 || "#0F0F10",
-              fontWeight: 500,
-              fontSize: "14px",
-              textDecoration: "none",
-              padding: "8px 12px",
-              borderRadius: "8px",
-              transition: "background-color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor =
-                theme.other?.ultraLight || "#f1f3f5";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "transparent";
-            }}>
+          <NavLink
+            to='/vacancies/moscow'
+            style={linkStyles}>
             Вакансии FE
-          </Anchor>
+          </NavLink>
 
           <Group
             gap={4}
@@ -82,26 +84,11 @@ export default function Header() {
               stroke={1.5}
               color={theme.other?.gray || "rgba(15,15,16,0.5)"}
             />
-            <Anchor
-              href='#'
-              style={{
-                color: theme.other?.gray || "rgba(15,15,16,0.5)",
-                fontWeight: 500,
-                fontSize: "16px",
-                textDecoration: "none",
-                padding: "8px 12px",
-                borderRadius: "8px",
-                transition: "background-color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor =
-                  theme.other?.ultraLight || "#f1f3f5";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "transparent";
-              }}>
+            <NavLink
+              to='/about'
+              style={linkStyles}>
               Обо мне
-            </Anchor>
+            </NavLink>
           </Group>
         </Group>
 
